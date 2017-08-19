@@ -96,4 +96,40 @@ is the same browser making multiple requests.</p>
 **One limitation to how we have set session till now is that only the node instance that created**
 **the session also has access to it. If we run multiple node instances, you will need to**
 **have a different session store from memory.**
+One way to overcome the above limitation is to use **Redis** as a session store.
+<p>Redis is an open source (BSD licensed), in-memory data structure store, used as a database, cache and message broker. It supports data structures such as strings, hashes, lists, sets, sorted sets with range queries, bitmaps, hyperloglogs and geospatial indexes with radius queries. </p>
+**Redis is an in-memory key-value store**.To use a Redis store, we need run redis locally and **connect-redis** Requires redis >= 2.0.0 for the SETEX command.
+
+    var RedisStore = require('connect-redis')(session);
+    app.use(session({
+    secret: 'secret',
+    saveUninitialized: true,
+    resave: true,
+    store: new RedisStore(
+    {url: 'redis://localhost:6379'})
+    })
+    );
+
+<p>Handling lost connections to redis. Create a following middleware. </p>
+
+    app.use(function (req, res, next) {
+      if (!req.session) {
+        return next(new Error('oh no')) // handle error 
+      }
+      next() // otherwise continue 
+    })
+<p>**Note:**our session is tracked with a cookie, but unfortunately, this is a signed value. We
+can get access to this by changing our cookieParser middleware to use the same
+secret as the session middleware.Remember that the secret passed must match the one used for the session.
+This is because the session middleware creates the cookie and the cookieParser
+middleware reads it out. We will now have req.signedCookies. </p>
+
+    app.use(cookieParser('secret'));
+
+connect.sid will be in  **req.signedCookies**. connect-redis will prepend sess: to all the session keys
+in Redis. To see our session, we will run GET sess:YOUR-SESSION-ID in redis-cli.Then will get session data of that particular session.
+
+
+
+
 
