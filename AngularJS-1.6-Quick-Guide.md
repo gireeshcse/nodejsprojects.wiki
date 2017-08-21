@@ -50,3 +50,109 @@ The ng-app directive defines the application, the ng-controller directive define
     </script>
 
 <p>AngularJS objects are like JavaScript objects:</p>
+
+    <div ng-app="" ng-init="person={firstName:'John',lastName:'Doe'}">
+
+    <p>The name is {{ person.lastName }}</p>
+
+     </div>
+     <!-- Another Example using arrays -->
+     <div ng-app="" ng-init="points=[1,15,19,2,40]">
+
+     <p>The third result is {{ points[2] }}</p>
+     </div>
+
+<p>
+Like JavaScript expressions, AngularJS expressions can contain literals, operators, and variables.<br>
+
+Unlike JavaScript expressions, AngularJS expressions can be written inside HTML.<br>
+
+**AngularJS expressions do not support conditionals, loops, and exceptions, while JavaScript expressions do.** <br>
+
+AngularJS expressions support filters, while JavaScript expressions do not.
+</p>
+**AngularJS has a set of built-in directives which you can use to add functionality to your application.**
+In addition we can use the module to add our own directives to your applications:
+
+    <div ng-app="myApp" my-test-directive></div>
+    <script> 
+    var app = angular.module("myApp", []);
+    app.directive("myTestDirective", function() {
+        return {
+            template : "I was made in a directive constructor!"
+        };
+    });
+    </script>
+
+<p>It is common in AngularJS applications to put the module and the controllers in JavaScript files.(myApp.js,myCtrl.js).<br>
+**Global functions should be avoided in JavaScript. They can easily be overwritten or destroyed by other scripts.** <br>
+
+**AngularJS modules reduces this problem, by keeping all functions local to the module.** <br>
+** it is recommended that you load the AngularJS library either in the head tag or at the start of the body tag.**
+</p>
+**The ng-repeat directive repeats an HTML element:**
+
+    <div ng-app="" ng-init="names=['Jani','Hege','Kai']">
+      <ul>
+        <li ng-repeat="x in names">
+          {{ x }}
+        </li>
+      </ul>
+    </div>
+    <!-- another Example -->
+    <div ng-app="" ng-init="names=[
+    {name:'Jani',country:'Norway'},
+    {name:'Hege',country:'Sweden'},
+    {name:'Kai',country:'Denmark'}]">
+
+    <ul>
+      <li ng-repeat="x in names">
+        {{ x.name + ', ' + x.country }}
+      </li>
+    </ul>
+    </div>
+
+<p>Normally, you will not use ng-init. You will use a controller or module instead.</p>
+
+    <!-- New Directive -->
+    <body ng-app="myApp">
+    <w3-test-directive></w3-test-directive>
+    <script>
+    var app = angular.module("myApp", []);
+    app.directive("w3TestDirective", function() {
+        return {
+            template : "<h1>Made by a directive!</h1>"
+        };
+    });
+    </script>
+    </body>
+    <!-- Ways of defining directives -->
+    <!-- directive: w3-test-directive -->
+    <div class="w3-test-directive"></div>
+    <div w3-test-directive></div>
+    <w3-test-directive></w3-test-directive>
+
+<p>You can restrict your directives to only be invoked by some of the methods.<br>
+E for Element name<br>
+A for Attribute<br>
+C for Class<br>
+M for Comment<br>
+Example
+</p>
+
+    return {
+            restrict : "A",
+            template : "<h1>Made by a directive!</h1>"
+        };
+
+
+
+
+
+
+
+
+
+
+
+     
