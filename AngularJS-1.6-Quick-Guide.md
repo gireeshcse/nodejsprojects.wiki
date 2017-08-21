@@ -261,8 +261,92 @@ When dealing with the ng-repeat directive, each repetition has access to the cur
     </script>
     </body>  
 
+<p>AngularJS provides filters to transform data:
 
+**currency** Format a number to a currency format.<br>
+**date** Format a date to a specified format.<br>
+**filter** Select a subset of items from an array.<br>
+**json** Format an object to a JSON string.<br>
+**limitTo **Limits an array/string, into a specified number of elements/characters.<br>
+**lowercase** Format a string to lower case.<br>
+**number** Format a number to a string.<br>
+**orderBy** Orders an array by an expression.<br>
+**uppercase** Format a string to upper case.<br>
+</p>
 
+    <li ng-repeat="x in names | orderBy:'country'">
+        {{ x.name + ', ' + x.country }}
+      </li>
+
+**Syntax for Currency**
+
+    {{ number | currency : symbol : fractionsize }}
+
+<p>The filter filter selects a subset of an array.
+The filter filter can only be used on arrays, and it returns an array containing only the matching items.</p>
+
+    <div ng-app="myApp" ng-controller="namesCtrl">
+    <p><input type="text" ng-model="test"></p>
+    <ul>
+      <li ng-repeat="x in names | filter : test">
+        {{ x }}
+      </li>
+    </ul>
+    </div>
+
+<p>
+By adding the ng-click directive on the table headers, we can run a function that changes the sorting order of the array
+</p>
+
+    <div ng-app="myApp" ng-controller="namesCtrl">
+
+    <table border="1" width="100%">
+    <tr>
+        <th ng-click="orderByMe('name')">Name</th>
+        <th ng-click="orderByMe('country')">Country</th>
+    </tr>
+    <tr ng-repeat="x in names | orderBy:myOrderBy">
+        <td>{{x.name}}</td>
+        <td>{{x.country}}</td>
+    </tr>
+    </table>
+
+    </div>
+
+    <script>
+    angular.module('myApp', []).controller('namesCtrl', function($scope) {
+    $scope.names = [
+        {name:'Jani',country:'Norway'},
+        {name:'Carl',country:'Sweden'},
+        {name:'Margareth',country:'England'},
+        {name:'Hege',country:'Norway'},
+        {name:'Joe',country:'Denmark'},
+        {name:'Gustav',country:'Sweden'},
+        {name:'Birgit',country:'Denmark'},
+        {name:'Mary',country:'England'},
+        {name:'Kai',country:'Norway'}
+    ];
+    $scope.orderByMe = function(x) {
+        $scope.myOrderBy = x;
+    }
+    });
+    </script>
+
+<p>Custom Filter(This filter, called "myFormat", will uppercase every other character.)</p>
+
+    app.filter('myFormat', function() {
+        return function(x) {
+            var i, c, txt = "";
+            for (i = 0; i < x.length; i++) {
+                c = x[i];
+                if (i % 2 == 0) {
+                    c = c.toUpperCase();
+                }
+                txt += c;
+            }
+            return txt;
+        };
+    });
 
 
 
