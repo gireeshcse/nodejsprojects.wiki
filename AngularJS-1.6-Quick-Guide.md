@@ -194,8 +194,47 @@ The ng-model directive adds/removes the following classes, according to the stat
     });
     </script>
 
+<p>Controller Example with a function</p>
+
+    <div ng-app="myApp" ng-controller="personCtrl">
+    First Name: <input type="text" ng-model="firstName"><br>
+    Last Name: <input type="text" ng-model="lastName"><br>
+    <br>
+    Full Name: {{fullName()}}
+    </div>
+    <script>
+    var app = angular.module('myApp', []);
+    app.controller('personCtrl', function($scope) {
+        $scope.firstName = "John";
+        $scope.lastName = "Doe";
+        $scope.fullName = function() {
+            return $scope.firstName + " " + $scope.lastName;
+        };
+    });
+    </script>
+
+<p>Another Example of Defining Controller </p>
+
+    //In File namesController.js
+    angular.module('myApp', []).controller('namesCtrl', function($scope) {
+        $scope.names = [
+            {name:'Jani',country:'Norway'},
+            {name:'Hege',country:'Sweden'},
+            {name:'Kai',country:'Denmark'}
+        ];
+    });
+    <!-- Main File -->
+    <div ng-app="myApp" ng-controller="namesCtrl">
+    <ul>
+      <li ng-repeat="x in names">
+        {{ x.name + ', ' + x.country }}
+      </li>
+    </ul>
+    </div>
+    <script src="namesController.js"></script>
 
 
+    
 
 
 
