@@ -146,6 +146,54 @@ Example
         };
 
 
+**Two-Way Binding**
+
+    <div ng-app="myApp" ng-controller="myCtrl">
+        Name: <input ng-model="name">
+        <h1>You entered: {{name}}</h1>
+    </div>
+
+The ng-model directive can provide type validation for application data (number, e-mail, required):
+
+    <form ng-app="" name="myForm">
+        Email:
+        <input type="email" name="myAddress" ng-model="text">
+        <span ng-show="myForm.myAddress.$error.email">Not a valid e-mail address</span>
+    </form>
+
+<p>In the example above, the span will be displayed only if the expression in the ng-show attribute returns true.</p>
+**The ng-model directive can provide status for application data (invalid, dirty, touched, error):**
+
+    {{myForm.myAddress.$valid}} true, if the value meets all criteria
+    {{myForm.myAddress.$dirty}}  true, if the value has been changed
+    {{myForm.myAddress.$touched}}  true, if  the field has been in focus
+
+The ng-model directive adds/removes the following classes, according to the status of the form field:
+* ng-empty
+* ng-not-empty
+* ng-touched
+* ng-untouched
+* ng-valid
+* ng-invalid
+* ng-dirty
+* ng-pending
+* ng-pristine
+
+<p>Another Databinding Example </p>
+
+    <div ng-app="myApp" ng-controller="myCtrl">
+        <h1 ng-click="changeName()">{{firstname}}</h1>
+    </div>
+    <script>
+    var app = angular.module('myApp', []);
+    app.controller('myCtrl', function($scope) {
+        $scope.firstname = "John";
+        $scope.changeName = function() {
+            $scope.firstname = "Nelly";
+        }
+    });
+    </script>
+
 
 
 
