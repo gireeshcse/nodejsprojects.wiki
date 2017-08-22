@@ -211,7 +211,115 @@ An AngularJS event will not overwrite an HTML event, both events will be execute
     });
     </script> 
 
+Other Examples
+
+    <form>
+    Check to show a header:
+    <input type="checkbox" ng-model="myVar">
+    </form>
+
+    <h1 ng-show="myVar">My Header</h1>
+    <form>
+    Pick a topic:
+    <input type="radio" ng-model="myVar" value="dogs">Dogs
+    <input type="radio" ng-model="myVar" value="tuts">Tutorials
+    <input type="radio" ng-model="myVar" value="cars">Cars
+    </form>
+    <!-- The novalidate attribute is new in HTML5. It disables any default browser validation. -->
+    <div ng-app="myApp" ng-controller="formCtrl">
+    <form novalidate>
+    First Name:<br>
+    <input type="text" ng-model="user.firstName"><br>
+    Last Name:<br>
+    <input type="text" ng-model="user.lastName">
+    <br><br>
+    <button ng-click="reset()">RESET</button>
+    </form>
+    <p>form = {{user}}</p>
+    <p>master = {{master}}</p>
+    </div>
+
+    <script>
+    var app = angular.module('myApp', []);
+    app.controller('formCtrl', function($scope) {
+    $scope.master = {firstName: "John", lastName: "Doe"};
+    $scope.reset = function() {
+        $scope.user = angular.copy($scope.master);
+    };
+    $scope.reset();
+    });
+    </script> 
 
 
+Validations
+
+    <form name="myForm">
+    <input name="myInput" ng-model="myInput" required>
+    </form>
+
+    <p>The input's valid state is:</p>
+    <h1>{{myForm.myInput.$valid}}</h1> 
+
+    <form name="myForm">
+    <input name="myInput" ng-model="myInput" type="email">
+    </form>
+
+    <p>The input's valid state is:</p>
+    <h1>{{myForm.myInput.$valid}}</h1> 
+
+<p>Input fields have the following states:</p>
+
+* $untouched The field has not been touched yet
+* $touched The field has been touched
+* $pristine The field has not been modified yet
+* $dirty The field has been modified
+* $invalid The field content is not valid
+* $valid The field content is valid
+
+<p>They are all properties of the input field, and are either true or false.
+<br>
+Forms have the following states:</p>
+
+* $pristine No fields have been modified yet
+* $dirty One or more have been modified
+* $invalid The form content is not valid
+* $valid The form content is valid
+* $submitted The form is submitted
+
+They are all properties of the form, and are either true or false.
+<br>
+Custom Validation
+
+    <form name="myForm">
+    <input name="myInput" ng-model="myInput" required my-directive>
+    </form>
+
+    <script>
+    var app = angular.module('myApp', []);
+    app.directive('myDirective', function() {
+    return {
+        require: 'ngModel',
+        link: function(scope, element, attr, mCtrl) {
+        function myValidation(value) {
+            if (value.indexOf("e") > -1) {
+            mCtrl.$setValidity('charE', true);
+            } else {
+            mCtrl.$setValidity('charE', false);
+            }
+            return value;
+        }
+        mCtrl.$parsers.push(myValidation);
+        }
+    };
+    });
+    </script>
+
+     <input name="myName" ng-model="myName" required>
+     <span ng-show="myForm.myName.$touched && myForm.myName.$invalid">The name is required.</span> 
+
+* angular.lowercase() 	Converts a string to lowercase
+* angular.uppercase() 	Converts a string to uppercase
+* angular.isString() 	Returns true if the reference is a string
+* angular.isNumber() 	Returns true if the reference is a number
 
 
