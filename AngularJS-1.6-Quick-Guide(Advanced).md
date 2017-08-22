@@ -321,8 +321,9 @@ Custom Validation
 * angular.uppercase() 	Converts a string to uppercase
 * angular.isString() 	Returns true if the reference is a string
 * angular.isNumber() 	Returns true if the reference is a number
+<br>
+<p>myTable.htm</p>
 
-    <!-- myTable.htm -->
     <table>
     <tr ng-repeat="x in names">
     <td>{{ x.Name }}</td>
@@ -344,7 +345,84 @@ Custom Validation
             $scope.names = response.data.records;
         });
     });
-    </script> 
+    </script>
 
-By default, the ng-include directive does not allow you to include files from other domains.
-To include files from another domain, you can add a whitelist of legal files and/or domains in the config function of your application
+
+<p>By default, the ng-include directive does not allow you to include files from other domains.
+To include files from another domain, you can add a whitelist of legal files and/or domains in the config function of your application</p>
+
+**The ngRoute module helps your application to become a Single Page Application.**
+
+    <body ng-app="myApp">
+
+    <p><a href="#/!">Main</a></p>
+
+    <a href="#!red">Red</a>
+    <a href="#!green">Green</a>
+    <a href="#!blue">Blue</a>
+
+    <div ng-view></div>
+
+    <script>
+    var app = angular.module("myApp", ["ngRoute"]);
+    app.config(function($routeProvider) {
+        $routeProvider
+        .when("/", {
+            templateUrl : "main.htm"
+        })
+        .when("/red", {
+            templateUrl : "red.htm"
+        })
+        .when("/green", {
+            templateUrl : "green.htm"
+        })
+        .when("/blue", {
+            templateUrl : "blue.htm"
+        });
+    });
+    </script>
+    </body>
+<p>
+To make your applications ready for routing, you must include the AngularJS Route module:
+</p>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.4/angular-route.js"></script>
+
+<p>Then you must add the ngRoute as a dependency in the application module::</p>
+    
+    var app = angular.module("myApp", ["ngRoute"]);
+
+<p>
+Your application needs a container to put the content provided by the routing.
+This container is the ng-view directive.
+</p>
+
+    <div ng-view></div> 
+    <ng-view></ng-view> 
+    <div class="ng-view"></div> 
+    var app = angular.module("myApp", ["ngRoute"]);
+    app.config(function($routeProvider) {
+        $routeProvider
+        .when("/", {
+            templateUrl : "main.htm"
+        })
+        .when("/london", {
+            templateUrl : "london.htm",
+            controller : "londonCtrl"
+        })
+        .when("/paris", {
+            templateUrl : "paris.htm",
+            controller : "parisCtrl"
+        })
+        .otherwise({
+        template : "<h1>None</h1><p>Nothing has been selected</p>"
+        });
+    });
+    app.controller("londonCtrl", function ($scope) {
+        $scope.msg = "I love London";
+    });
+    app.controller("parisCtrl", function ($scope) {
+        $scope.msg = "I love Paris";
+    });
+
+You can also use the otherwise method, which is the default route when none of the others get a match.
