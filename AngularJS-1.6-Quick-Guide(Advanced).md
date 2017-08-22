@@ -322,4 +322,29 @@ Custom Validation
 * angular.isString() 	Returns true if the reference is a string
 * angular.isNumber() 	Returns true if the reference is a number
 
+    <!-- myTable.htm -->
+    <table>
+    <tr ng-repeat="x in names">
+    <td>{{ x.Name }}</td>
+    <td>{{ x.Country }}</td>
+    </tr>
+    </table>
 
+    <!-- MainCOde -->
+    <body>
+
+    <div ng-app="myApp" ng-controller="customersCtrl">
+    <div ng-include="'myTable.htm'"></div>
+    </div>
+
+    <script>
+    var app = angular.module('myApp', []);
+    app.controller('customersCtrl', function($scope, $http) {
+        $http.get("customers.php").then(function (response) {
+            $scope.names = response.data.records;
+        });
+    });
+    </script> 
+
+By default, the ng-include directive does not allow you to include files from other domains.
+To include files from another domain, you can add a whitelist of legal files and/or domains in the config function of your application
