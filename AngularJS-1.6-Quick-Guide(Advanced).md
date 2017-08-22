@@ -129,4 +129,89 @@ Another Example
     <h3>Color: {{selectedCar.color}}</h3>
 
 
+
 **Note: header("Access-Control-Allow-Origin: *");//  to allow cross-site access.**
+The ng-disabled directive binds AngularJS application data to the disabled attribute of HTML elements.
+
+    <div ng-app="" ng-init="mySwitch=true">
+    <p>
+    <button ng-disabled="mySwitch">Click Me!</button>
+    </p>
+    <p>
+    <input type="checkbox" ng-model="mySwitch">Button
+    </p>
+    <p>
+    {{ mySwitch }}
+    </p>
+    </div> 
+
+    <!--The ng-show directive shows or hides an HTML element.-->
+    <div ng-app="">
+    <p ng-show="true">I am visible.</p>
+    <p ng-show="false">I am not visible.</p>
+    </div> 
+
+    <div ng-app="" ng-init="hour=13">
+    <p ng-show="hour > 12">I am visible.</p>
+    </div> 
+
+    <div ng-app="">
+    <p ng-hide="true">I am not visible.</p>
+    <p ng-hide="false">I am visible.</p>
+    </div> 
+
+<p>You can add AngularJS event listeners to your HTML elements by using one or more of these directives:</p>
+
+*     ng-blur
+*     ng-change
+*     ng-click
+*     ng-copy
+*     ng-cut
+*     ng-dblclick
+*     ng-focus
+*     ng-keydown
+*     ng-keypress
+*     ng-keyup
+*     ng-mousedown
+*     ng-mouseenter
+*     ng-mouseleave
+*     ng-mousemove
+*     ng-mouseover
+*     ng-mouseup
+*     ng-paste
+
+<p>The event directives allows us to run AngularJS functions at certain user events.
+
+An AngularJS event will not overwrite an HTML event, both events will be executed.</p>
+
+    <div ng-app="myApp" ng-controller="myCtrl">
+    <button ng-click="count = count + 1">Click me!</button>
+    <p>{{ count }}</p>
+    </div>
+    <script>
+    var app = angular.module('myApp', []);
+    app.controller('myCtrl', function($scope) {
+    $scope.count = 0;
+    });
+    </script> 
+
+**You can pass the $event object as an argument when calling the function.**
+
+    <div ng-app="myApp" ng-controller="myCtrl">
+    <h1 ng-mousemove="myFunc($event)">Mouse Over Me!</h1>
+    <p>Coordinates: {{x + ', ' + y}}</p>
+    </div>
+    <script>
+    var app = angular.module('myApp', []);
+    app.controller('myCtrl', function($scope) {
+    $scope.myFunc = function(myE) {
+        $scope.x = myE.clientX;
+        $scope.y = myE.clientY;
+    }
+    });
+    </script> 
+
+
+
+
+
